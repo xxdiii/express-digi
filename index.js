@@ -1,7 +1,12 @@
 import express from 'express'
+import dotenv from "dotenv"
+
+dotenv.config({
+    path: "./.env",
+});
 
 const app=express()
-const port = 3000;
+const port = process.env.PORT || 3000;
 
 app.use(express.json())
 
@@ -18,11 +23,12 @@ app.post("/teas", (req,res) => {
 })
 
 
-//
+//list of all teas
 app.get("/teas", (req,res)=>{
     res.status(201).send(teaData)
 })
 
+//get teas by id
 app.get("/teas/:id",(req,res)=>{
     const tea = teaData.find(t => t.id === parseInt(req.params.id));
     if(!tea){
@@ -32,7 +38,6 @@ app.get("/teas/:id",(req,res)=>{
 })
 
 //Update tea
-
 app.put("/teas/:id", (req,res) =>{
     const tea = teaData.find(t=>t.id === parseInt(req.params.id))
     
@@ -46,7 +51,6 @@ app.put("/teas/:id", (req,res) =>{
 })
 
 //delete tea
-
 app.delete("/teas/:id",(req,res)=>{
     const index = teaData.findIndex(t => t.id === parseInt(req.params.id));
     if(index===-1){
